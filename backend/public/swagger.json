@@ -1,0 +1,128 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Termek API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/termek": {
+      "get": {
+        "summary": "Összes termék lekérése",
+        "tags": ["termek"],
+        "responses": {
+          "200": {
+            "description": "Lista a termékekről",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Termek" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Új termék létrehozása",
+        "tags": ["termek"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateTermekDto" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Létrehozott termék",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Termek" } }
+            }
+          }
+        }
+      }
+    },
+    "/termek/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "format": "int32" }
+        }
+      ],
+      "get": {
+        "summary": "Termék lekérése id alapján",
+        "tags": ["termek"],
+        "responses": {
+          "200": { "description": "Termék", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Termek" } } } },
+          "404": { "description": "Nem található" }
+        }
+      },
+      "patch": {
+        "summary": "Termék frissítése",
+        "tags": ["termek"],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UpdateTermekDto" } } }
+        },
+        "responses": {
+          "200": { "description": "Frissített termék", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Termek" } } } },
+          "404": { "description": "Nem található" }
+        }
+      },
+      "delete": {
+        "summary": "Termék törlése",
+        "tags": ["termek"],
+        "responses": {
+          "204": { "description": "Törölve" },
+          "404": { "description": "Nem található" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateTermekDto": {
+        "type": "object",
+        "required": ["nev","ar","raktari_darabszam","szin","ertekeles","kiadas_eve"],
+        "properties": {
+          "nev": { "type": "string", "example": "Nagyszeru termek" },
+          "ar": { "type": "number", "example": 1999 },
+          "raktari_darabszam": { "type": "number", "example": 10 },
+          "szin": { "type": "string", "example": "piros" },
+          "ertekeles": { "type": "number", "minimum": 1, "maximum": 10, "example": 8 },
+          "kiadas_eve": { "type": "integer", "example": 2022 },
+          "publikalt": { "type": "boolean", "example": true }
+        }
+      },
+      "UpdateTermekDto": {
+        "type": "object",
+        "properties": {
+          "nev": { "type": "string" },
+          "ar": { "type": "number" },
+          "raktari_darabszam": { "type": "number" },
+          "szin": { "type": "string" },
+          "ertekeles": { "type": "number", "minimum": 1, "maximum": 10 },
+          "kiadas_eve": { "type": "integer" },
+          "publikalt": { "type": "boolean" }
+        }
+      },
+      "Termek": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "nev": { "type": "string" },
+          "ar": { "type": "number" },
+          "raktari_darabszam": { "type": "number" },
+          "szin": { "type": "string" },
+          "ertekeles": { "type": "number" },
+          "kiadas_eve": { "type": "integer" },
+          "publikalt": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
